@@ -25,3 +25,12 @@
 (8)
 Из-за keep_locally = true образ nginx:latest останется в локальном кэше Docker, с точки зрения Terraform ресурс docker_image уничтожен.
 Подтверждение из документации: keep_locally (Boolean) If true, then the Docker image won't be deleted on destroy operation. If this is false, it will delete the image from the docker local storage on destroy operation.
+
+
+Задание 2.
+Финальный код в репозитории в файле main.tf
+
+Задание 3.
+При выполнении tofy apply у меня -/+ destroy and then create replacement, то есть будет выполнено уничтожение текущей инфраструтуры и создание новой из=за image_id созданной ВМ. Для ресурса vm-1 был задан парметр, указывающий на создание этой ВМ с новейшим image. Так как, при прошлом apply у меня создалась ВМ с неактуальным image на нынешнее время, планируется уничтожить текущую ВМ и создать с актуальным image.
+
+tof apply в фале tofu_apply.
