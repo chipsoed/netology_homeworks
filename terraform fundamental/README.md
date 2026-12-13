@@ -23,3 +23,18 @@ core_fraction = 20 — «неполная мощность» ядра. Это у
 Задание 5. Файл locals.tf описан. Интерполяция используется для назначения имен ВМ. Файл в репозитории. 
 
 Задание 6. Заменил 8 отдельных блоков на одну map переменную. Итоговая переменная в vms_platform.tf. 
+
+Задание 7. В файле console.tf объявлен блок locals, поэтому необходимо использовать префикс local.
+(1)> local.test_list[1]
+"staging"
+(2)> length(local.test_list)
+3
+(3)> local.test_map.admin
+"John"
+> keys(local.test_map)
+[
+  "admin",
+  "user",
+]
+(4)> "${local.test_map.admin} is admin for production server based on OS ${local.servers.production.image} with ${local.servers.production.cpu} vcpu, ${local.servers.production.ram} ram and ${length(local.servers.production.disks)} virtual disks"
+"John is admin for production server based on OS ubuntu-20-04 with 10 vcpu, 40 ram and 4 virtual disks"
