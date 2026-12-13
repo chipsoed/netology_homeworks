@@ -38,3 +38,9 @@ core_fraction = 20 — «неполная мощность» ядра. Это у
 ]
 (4)> "${local.test_map.admin} is admin for production server based on OS ${local.servers.production.image} with ${local.servers.production.cpu} vcpu, ${local.servers.production.ram} ram and ${length(local.servers.production.disks)} virtual disks"
 "John is admin for production server based on OS ubuntu-20-04 with 10 vcpu, 40 ram and 4 virtual disks"
+
+Задание 8. Добавил текст в файл terraform.tfvars. Выражение для отображения "ssh -o 'StrictHostKeyChecking=no' ниже
+
+terraform console
+> var.test[0]["dev1"][0]
+"ssh -o 'StrictHostKeyChecking=no' ubuntu@62.84.124.117"
