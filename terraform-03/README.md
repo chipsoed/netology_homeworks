@@ -13,8 +13,28 @@ resource "yandex_compute_disk" "data_disks" - создание 3-ех диско
 
 Задание 4. 
 "Задание 4. Применения ansible через terraform, но с не удачным подключением к ВМ replica.png" - скриншот применения terraform apply с настроенным ansible. Как говорил выше, есть проблемы с подключением к определенным ip адресам ВМ. Не удалось подключиться к ВМ replica и выполнить команды, описанные в playbook.
-здфнищщл 
+В playbook (test.yml) оставил только задачу по подключению ко всем ВМ и установку nginx. 
+В ansible.tf описан механизм запуска ansible через terraform. 
+Роль переменной web_provision
+variable "web_provision" {
+  type    = bool
+  default = true
+}
+Это булев переключатель. 
 
+Задание 5.
+"Задание 5. Вывод output.png" - скриншот с выводом output.
+Файл outputs.tf в репозитории.
+
+Задание 6. 
+В ansible.tf null_resource заменен на terraform_data 
+В terraform_data.web_hosts_provision:
+count = var.web_provision == true ? 1 : 0
+Когда web_provision = true: count = 1, ресурс terraform_data создаётся, provisioner выполняется.
+Когда web_provision = false: count = 0, ресурс не создаётся, Ansible не запускается.
+
+Также local-exec используется в ansible.tf внутри terraform_data.web_hosts_provision. 
+local-exec — это один из типов provisioner-ов Terraform. Он указывается внутри ресурса и выполняет shell-команду локально. В моем коде есть два блока с local-exec, которые добавляет ssh ключ в ssh-agent и запускают ansible.
 
 Задание 7. 
 Чтобы удалить третий элемент из вывода можн использовать выражение for + индекс
